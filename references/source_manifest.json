@@ -1,0 +1,39 @@
+[
+  {
+    "path": "data/raw/Valuing_the_Wind_Dataset.dta",
+    "url": "https://www.openicpsr.org/openicpsr/project/114582/version/V1/download/terms?path=%2Fopenicpsr%2F114582%2Ffcr%3Aversions%2FV1%2FData_and_Code%2FValuing_the_Wind_Dataset.dta&type=file",
+    "status": "missing: ICPSR login required",
+    "checked_at_utc": "2026-11-05T05:53:26.602139+00:00"
+  },
+  {
+    "path": "references/Valuing_the_Wind_Estimates.do",
+    "url": "https://www.openicpsr.org/openicpsr/project/114582/version/V1/download/terms?path=%2Fopenicpsr%2F114582%2Ffcr%3Aversions%2FV1%2FData_and_Code%2FValuing_the_Wind_Estimates.do&type=file",
+    "status": "missing: ICPSR login required",
+    "checked_at_utc": "2026-11-05T05:53:26.603135+00:00"
+  },
+  {
+    "path": "references/readme.pdf",
+    "url": "https://www.openicpsr.org/openicpsr/project/114582/version/V1/download/terms?path=%2Fopenicpsr%2F114582%2Ffcr%3Aversions%2FV1%2FData_and_Code%2Freadme.pdf&type=file",
+    "status": "missing: ICPSR login required",
+    "checked_at_utc": "2026-11-05T05:53:26.603135+00:00"
+  },
+  {
+    "path": "references/manuscript_2014.pdf",
+    "url": "https://arefiles.ucdavis.edu/uploads/filer_public/2015/01/07/manuscript.pdf",
+    "download_date": "2026-11-04",
+    "version": "July 24, 2014 author manuscript",
+    "status": "validated",
+    "sha256": "073fec159b7ed8b2dcafd2ccd345bdea7fe09d582640a08a742931d17b2e97cc",
+    "bytes": 281086,
+    "checked_at_utc": "2026-11-05T05:53:26.653653+00:00"
+  },
+  {
+    "path": "Project2 (1) (1).pdf",
+    "url": "User supplied local assignment PDF",
+    "received_date": "2026-11-04",
+    "status": "validated",
+    "sha256": "9bbda998fdd4498b28fe639b1248b1b2ae14d36428fb80cc55b3739bed77f5bd",
+    "bytes": 113172,
+    "checked_at_utc": "2026-11-05T05:53:26.654652+00:00"
+  }
+]
