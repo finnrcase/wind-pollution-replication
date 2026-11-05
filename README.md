@@ -28,12 +28,4 @@ Preparation scaffold complete. Available paper is the July 24, 2014 author manus
 
 `data/raw/` preserves originals; `data/processed/` holds derived audit files. Generated tables/figures belong in `outputs/`. PDFs, datasets, environments, caches and outputs are excluded from Git. Source checksums are in `references/source_manifest.json`. Do not rerun `build_notebooks.py` after editing notebooks: it regenerates their outlines.
 
-Git author settings were already configured and retained. GitHub CLI is missing, so authentication could not be checked and no repository was created or pushed. To finish after installing the CLI:
-```powershell
-winget install --id GitHub.cli --exact
-# Open a new terminal, then:
-gh auth login --hostname github.com --web
-gh auth status
-gh repo create wind-pollution-replication --private --source . --remote origin --push
-```
-Confirm `gh api user --jq .login` is your personal account before creating the repository. Existing local commits can be pushed with these commands; no force push is needed.
+Git author settings were already configured and retained. GitHub CLI is installed and authenticated as `finnrcase`. Private repository: https://github.com/finnrcase/wind-pollution-replication . Downloaded PDFs, datasets and the local environment are excluded; follow the source instructions after cloning.
