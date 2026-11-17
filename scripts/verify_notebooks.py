@@ -47,10 +47,14 @@ def validate_notebook(path):
             if status == 'Complete' and value in ('—', '-', 'Unassigned'):
                 raise ValueError(f'{path.name}: Complete requires an actual reviewer and date')
         markdown = '\n'.join(cell.source for cell in nb.cells if cell.cell_type == 'markdown')
-        for section in ('## Assignment instructions', '## Points', '## Inputs needed',
-                        '## Outputs expected', '## Completion checklist', '## Responses'):
-            if section not in markdown:
-                raise ValueError(f'{path.name}: missing section {section}')
+        if '## Question to answer' not in markdown:
+            raise ValueError(f'{path.name}: missing question instructions')
+        spec = QUESTIONS[question]
+        if f"({spec['points']} points)" not in markdown:
+            raise ValueError(f'{path.name}: missing question points')
+        for part in spec['parts']:
+            if f"**({part['letter']}) {part['label']}:**" not in markdown:
+                raise ValueError(f"{path.name}: missing assignment subpart {part['letter']}")
         if question == 4 and '## Diagnostics & Robustness — 20 points' not in markdown:
             raise ValueError('Question 4 must keep the separate 20-point rubric category')
     return nb
@@ -100,11 +104,7 @@ def main():
         return 0
 
     manager = kernel_manager()
-    wording_pending = any('EXACT QUESTION TITLE AND INTRODUCTORY INSTRUCTIONS PENDING' in cell.source
-                          for _, nb in validated for cell in nb.cells if cell.cell_type == 'markdown')
-    blocked = wording_pending
-    if wording_pending:
-        print('BLOCKED assignment transcription: restore Project2 (1) (1).pdf and replace exact-wording placeholders.', flush=True)
+    blocked = False
     failed = False
     for path, nb in validated:
         missing = [relative for relative in nb.metadata.get('project', {}).get('required_inputs', [])
@@ -113,7 +113,7 @@ def main():
             blocked = True
             print(f'BLOCKED inputs for {path.name}: {", ".join(missing)}', flush=True)
         if not executable_cells(nb):
-            print('NOT IMPLEMENTED: no executable analysis; Markdown/TODO scaffold only:', path.name, flush=True)
+            print('NO EXECUTABLE CODE (written notebook):', path.name, flush=True)
             continue
         client = NotebookClient(nb, timeout=180, kernel_name='python3',
                                 resources={'metadata': {'path': str(ROOT if args.cwd == 'root' else ROOT / 'notebooks')}})
@@ -141,7 +141,7 @@ def main():
     if blocked:
         print('BLOCKED: missing inputs prevent a successful data audit or completed analysis. Exit 2.')
         return 2
-    print('Available executable sections passed; TODO sections remain unfinished.')
+    print('Available executable sections passed; this does not mark any question complete.')
     return 0
 
 

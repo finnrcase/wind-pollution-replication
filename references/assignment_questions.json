@@ -1,0 +1,219 @@
+{
+  "source": {
+    "filename": "Project2 (1) (2).pdf",
+    "sha256": "9bbda998fdd4498b28fe639b1248b1b2ae14d36428fb80cc55b3739bed77f5bd",
+    "pages": [
+      3,
+      4
+    ],
+    "rubric_page": 5,
+    "transcription": "Words preserved; PDF line wrapping, split words, spacing, and R² typography normalized."
+  },
+  "questions": {
+    "1": {
+      "title": "Original Study Summary",
+      "points": 15,
+      "parts": [
+        {
+          "letter": "a",
+          "label": "Research Question",
+          "instruction": "Clearly state the paper’s main research question and economic motivation",
+          "bullets": []
+        },
+        {
+          "letter": "b",
+          "label": "Theoretical Framework",
+          "instruction": "Summarize the economic theory underlying the analysis",
+          "bullets": []
+        },
+        {
+          "letter": "c",
+          "label": "Methodology",
+          "instruction": "Describe the econometric approach, model specification, and estimation technique",
+          "bullets": []
+        },
+        {
+          "letter": "d",
+          "label": "Key Variables",
+          "instruction": "Define dependent and independent variables with their economic interpretation",
+          "bullets": []
+        },
+        {
+          "letter": "e",
+          "label": "Main Findings",
+          "instruction": "Summarize the authors’ primary empirical results and conclusions",
+          "bullets": []
+        },
+        {
+          "letter": "f",
+          "label": "Contribution",
+          "instruction": "Explain what gap in the literature this paper addresses",
+          "bullets": []
+        }
+      ]
+    },
+    "2": {
+      "title": "Data Acquisition and Description",
+      "points": 20,
+      "parts": [
+        {
+          "letter": "a",
+          "label": "Data Sources",
+          "instruction": "Document where you obtained the data (journal website, author’s page, public repository, etc.)",
+          "bullets": []
+        },
+        {
+          "letter": "b",
+          "label": "Data Processing",
+          "instruction": "Describe any cleaning, merging, or transformations needed to match original study",
+          "bullets": []
+        },
+        {
+          "letter": "c",
+          "label": "Sample Description",
+          "instruction": "Provide descriptive statistics for all variables used in the main specification",
+          "bullets": [
+            "Create comparison table: your sample statistics vs. original paper’s reported statistics",
+            "Discuss any discrepancies in sample size, means, or distributions",
+            "Explain potential reasons for differences (data updates, sample restrictions, etc.)"
+          ]
+        },
+        {
+          "letter": "d",
+          "label": "Variable Construction",
+          "instruction": "Document how you constructed key variables, especially if transformations or combinations were needed",
+          "bullets": []
+        },
+        {
+          "letter": "e",
+          "label": "Missing Data",
+          "instruction": "Report extent of missing data and how you handled it (consistent with original paper’s approach)",
+          "bullets": []
+        }
+      ]
+    },
+    "3": {
+      "title": "Replication Analysis",
+      "points": 30,
+      "parts": [
+        {
+          "letter": "a",
+          "label": "Model Specification",
+          "instruction": "Implement the authors’ main regression specification exactly as described",
+          "bullets": []
+        },
+        {
+          "letter": "b",
+          "label": "Estimation Results",
+          "instruction": "Present your results in a professional table format comparable to the original paper’s tables",
+          "bullets": []
+        },
+        {
+          "letter": "c",
+          "label": "Comparison with Original",
+          "instruction": "Create side-by-side comparison:",
+          "bullets": [
+            "Your coefficients vs. original paper’s coefficients",
+            "Your standard errors vs. original standard errors",
+            "Your R² and other fit statistics vs. original",
+            "Statistical significance patterns (which variables are significant in each)"
+          ]
+        },
+        {
+          "letter": "d",
+          "label": "Replication Assessment",
+          "instruction": "Evaluate success of replication:",
+          "bullets": [
+            "Are coefficient signs the same?",
+            "Are magnitudes similar? Calculate percentage differences",
+            "Are significance levels comparable?",
+            "Overall assessment: successful, partial, or unsuccessful replication"
+          ]
+        },
+        {
+          "letter": "e",
+          "label": "Discrepancy Investigation",
+          "instruction": "If results differ, investigate potential reasons:",
+          "bullets": [
+            "Different sample periods or data versions",
+            "Missing observations or variables",
+            "Ambiguous specification details in original paper",
+            "Software differences (R vs. Stata vs. Python)",
+            "Errors in original paper or your implementation"
+          ]
+        }
+      ]
+    },
+    "4": {
+      "title": "Critical Evaluation and Discussion",
+      "points": 25,
+      "parts": [
+        {
+          "letter": "a",
+          "label": "Agreement/Disagreement with Findings",
+          "instruction": "",
+          "bullets": [
+            "Do your replication results support the authors’ main conclusions?",
+            "Are there any findings you question based on your analysis?"
+          ]
+        },
+        {
+          "letter": "b",
+          "label": "Economic Interpretation",
+          "instruction": "",
+          "bullets": [
+            "Do the magnitudes make economic sense?",
+            "Are the policy implications well-supported by the evidence?",
+            "What are the limitations for external validity?"
+          ]
+        },
+        {
+          "letter": "c",
+          "label": "Suggestions for Improvement",
+          "instruction": "",
+          "bullets": [
+            "What additional analyses would strengthen the paper?",
+            "Are there robustness checks the authors should have included?",
+            "Could alternative data or methods address the paper’s limitations?"
+          ]
+        }
+      ]
+    },
+    "5": {
+      "title": "Conclusion and Reflection",
+      "points": 10,
+      "parts": [
+        {
+          "letter": "a",
+          "label": "Summary",
+          "instruction": "Concise summary of your replication exercise and key findings",
+          "bullets": []
+        },
+        {
+          "letter": "b",
+          "label": "Overall Assessment",
+          "instruction": "Your overall evaluation of the paper’s quality and contribution",
+          "bullets": []
+        },
+        {
+          "letter": "c",
+          "label": "Learning Reflection",
+          "instruction": "What you learned from the replication process about econometric practice and research",
+          "bullets": []
+        },
+        {
+          "letter": "d",
+          "label": "Transparency in Research",
+          "instruction": "Comment on the importance of replication and data availability in economics",
+          "bullets": []
+        }
+      ]
+    }
+  },
+  "separate_rubric": {
+    "title": "Diagnostics & Robustness",
+    "points": 20,
+    "criteria": "Comprehensive tests, sensitivity analysis, additional checks",
+    "total": 120
+  }
+}

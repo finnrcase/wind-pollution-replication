@@ -1,5 +1,15 @@
 # Verification records
 
+## Minimal question notebooks — November 16, 2026
+
+This update supersedes the earlier notebook layout below at the user's request.
+
+- Each of Questions 1–5 now has exactly two Markdown cells: its editable team header and the assignment question, including every subpart and nested bullet. Question 4 keeps only the short, separate Diagnostics & Robustness rubric entry alongside its question. Plans, checklists, response templates, code, and saved outputs below the questions were removed; they remain recoverable in commit `9903e03`.
+- Found `Project2 (1) (2).pdf` in the current checkout and read all six pages. Its SHA256 matches the historical assignment checksum. Transcribed Questions 1–5 from pages 3–4 and the separate rubric category from page 5 into `assignment_questions.json`. PDF line wrapping, split words, spacing, and R² typography were normalized; wording and bullet contents were preserved. Verified the total is 120 points.
+- Preserved all existing owner, assigned-reviewer, actual-reviewer, review-date, and status values. Simplified the generated templates and verifier to match the minimal layout. The shared setup remains executable, and shared helpers/planning remain in scripts/ and PLAN.md.
+- All six notebooks passed schema, header/subpart/points, and code-syntax validation. The full verifier ran shared setup in a fresh kernel successfully, identified all five questions as written notebooks with no executable code, and returned exit 0. This checks the layout and available setup code; it does not claim completed answers, a data audit, or estimates.
+- Confirmed every question notebook contains exactly two Markdown cells, the assignment source checksum matches, the builder preserves existing notebook bytes, generated minimal templates validate, and `git diff --check` passes.
+
 ## Question-based restructuring — November 16, 2026
 
 - Inspected actual files, Git status, README, PLAN.md, notebook sources/outputs, and source records. The starting worktree was clean. The assignment PDF `Project2 (1) (1).pdf` is absent, as are the dataset, original Stata code, replication README, manuscript, and published PDF. Exact wording and point verification therefore remain blocked; placeholders are explicitly labelled, and provisional subpart labels come from PLAN.md. Point allocations were supplied by the user, not newly verified against the PDF.

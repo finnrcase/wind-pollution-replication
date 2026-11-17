@@ -12,10 +12,6 @@ def build(directory):
     templates = {SETUP: [nbf.v4.new_markdown_cell(
         '# Setup and sources\n\nTODO: configure shared paths, dependencies and source references. See ../README.md.')],
         **{spec['filename']: scaffold_cells(number, nbf) for number, spec in QUESTIONS.items()}}
-    templates[QUESTIONS[4]['filename']].append(nbf.v4.new_markdown_cell(
-        '## Diagnostics & Robustness — 20 points\n\n'
-        'Separate rubric category; not original Question 4 wording. '
-        'TODO: obtain exact rubric wording and add diagnostics and sensitivity work.'))
     for name, cells in templates.items():
         path = directory / name
         if path.exists():
