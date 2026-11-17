@@ -10,6 +10,18 @@ def project_root():
             return candidate
     raise FileNotFoundError('Start from the project root or notebooks directory.')
 
+def load_original_data(path=None):
+    """Read unchanged original Stata observations and labels; never select a sample."""
+    path = Path(path) if path is not None else project_root() / 'data/raw/Valuing_the_Wind_Dataset.dta'
+    if not path.is_file():
+        raise FileNotFoundError(f'Original dataset missing: {path}. See references/SOURCES.md.')
+    validate_source(path)
+    with pd.io.stata.StataReader(path, convert_categoricals=False) as reader:
+        labels = reader.variable_labels()
+        df = reader.read()
+    return df, labels
+
+
 def validate_source(path):
     path = Path(path)
     head = path.read_bytes()[:512].lstrip().lower()
