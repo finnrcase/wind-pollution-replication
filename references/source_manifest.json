@@ -2,8 +2,10 @@
   {
     "path": "data/raw/Valuing_the_Wind_Dataset.dta",
     "url": "https://www.openicpsr.org/openicpsr/project/114582/version/V1/download/terms?path=%2Fopenicpsr%2F114582%2Ffcr%3Aversions%2FV1%2FData_and_Code%2FValuing_the_Wind_Dataset.dta&type=file",
-    "status": "missing: ICPSR login required",
-    "checked_at_utc": "2026-11-05T05:53:26.602139+00:00"
+    "status": "validated",
+    "checked_at_utc": "2026-11-18T04:44:44.736567+00:00",
+    "sha256": "e095d308586908ca3217b909af28882108f656c7df13b1ca2a06bafb99146433",
+    "bytes": 30416236
   },
   {
     "path": "references/Valuing_the_Wind_Estimates.do",

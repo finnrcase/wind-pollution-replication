@@ -9,6 +9,7 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 *.dta
+!data/raw/Valuing_the_Wind_Dataset.dta
 *.pdf
 outputs/tables/*
 !outputs/tables/.gitkeep
