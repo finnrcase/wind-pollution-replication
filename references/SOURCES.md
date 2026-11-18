@@ -1,5 +1,7 @@
 # Sources and access log
 
+Current data availability — November 17, 2026: `data/raw/Valuing_the_Wind_Dataset.dta` is included unchanged in Git, alongside `references/Valuing_the_Wind_Estimates.do`. This is the only dataset currently required by the notebooks and contains the supplied Table 3 and Figure 1 variables. Its current SHA256 and byte count are recorded in `source_manifest.json`. The original README is locally available as `references/proj3.430.readme.pdf` and remains ignored. The download links below are retained for provenance and recovery; cloning or pulling the repository now supplies the dataset.
+
 Historical access checks: November 4, 2026 (America/Los_Angeles). Preserve all downloaded originals unchanged. On November 16, the dataset, original Stata code/README, manuscript, and published paper are absent from this checkout. The user-supplied assignment is now available as `Project2 (1) (2).pdf`; all six pages were read and question wording/points transcribed into `assignment_questions.json`, with the PDF checksum recorded there. The historical records below do not establish current paper/data availability. Login requirements have not been rechecked.
 
 - Published citation: Kevin Novan (2015), *Valuing the Wind: Renewable Energy Policies and Air Pollution Avoided*, AEJ: Economic Policy 7(3), 291–326. https://www.aeaweb.org/articles?id=10.1257/pol.20130268
