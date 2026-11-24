@@ -1,66 +1,60 @@
-# Wind and pollution replication
+# Wind generation and power-sector emissions
 
-UCLA Econ 430 replication of Kevin Novan (2015), *Valuing the Wind*, AEJ: Economic Policy 7(3), 291–326. Planned scope: Table 3's six emissions regressions and Figure 1. See [sources](references/SOURCES.md) and [assignment mapping](PLAN.md).
+We replicated Kevin Novan’s study of how wind generation affects power-sector emissions for our UCLA Economics 430 project. The question matters because the pollution avoided by an additional MWh of wind depends on which generators reduce their output, shaping the environmental value of renewable energy policy.
 
-## Install and open
+## Results we can verify
 
-Python 3.12 is recommended. Create a project-local `.venv` for each checkout. In VS Code install the Python and Jupyter extensions if needed and select `.venv/Scripts/python.exe` as the notebook kernel.
+**Our six Table 3 wind coefficients differ from the original estimates by less than 0.04%.** Using 43,794 hourly observations from 2007–2011, we reproduce the negative signs and 1% significance of the CO₂, NOₓ, and SO₂ estimates for ERCOT and ERCOT plus SPP. Our comparison uses the **July 24, 2014 author manuscript** of *Valuing the Wind: Renewable Energy Policies and Air Pollution Avoided*, subsequently published in *AEJ: Economic Policy* (2015); we have not verified these comparisons against the final published tables.
 
-For a new checkout, from the project root in PowerShell:
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe scripts/record_sources.py
-.\.venv\Scripts\python.exe scripts/verify_notebooks.py
-```
-If Python is unavailable but `uv` is installed, use `uv venv --python 3.12 .venv` followed by `uv pip install --python .venv/Scripts/python.exe -r requirements.txt`. Activation is optional. On macOS/Linux use `.venv/bin/python`. Notebook paths work from the project root or `notebooks/`.
+Accounting for absorbed fixed effects in the degrees-of-freedom correction brings five of six Newey–West standard errors within the manuscript’s rounding precision, while ERCOT-plus-SPP CO₂ remains unresolved at approximately 0.0097 versus 0.009. The estimates and checks are visible in [Notebook 3](notebooks/03_question3_replication_analysis.ipynb) and [our independent replication](notebooks/03_5_question3_independent_check.ipynb).
 
-## Notebook index and review rotation
+**Our 2024 extension is also executed and verified:** the ERCOT-only wind coefficient is −0.4958 short tons CO₂/MWh (SE 0.0099; N = 8,783), compared with −0.6281 (SE 0.0079; N = 43,794) historically. [Notebook 6](notebooks/06_modern_ercot_extension.ipynb) follows through on Question 4(c), using public EIA-930 data, matched mass units, sample-specific fixed-effect corrections, and a 24-hour Newey–West lag measured in elapsed UTC hours. The modern coefficient is about 21% smaller in magnitude; EIA’s generation-based CO₂ estimates differ from Novan’s plant emissions data, and this comparison cannot establish that changes in the generation mix caused the coefficient to move.
 
-| Notebook | Question / scope | Points | Owner role | Reviewed by role |
-|---|---|---:|---|---|
-| [00 — Setup and sources](notebooks/00_setup_and_sources.ipynb) | Shared paths, dependencies, sources | — | Shared | Shared |
-| [01 — Original study summary](notebooks/01_question1_original_study_summary.ipynb) | Question 1 | 15 | Questions 1 and 5 owner | Question 4 owner |
-| [02 — Data acquisition and description](notebooks/02_question2_data_acquisition_and_description.ipynb) | Question 2 | 20 | Question 2 owner | Questions 1 and 5 owner |
-| [03 — Replication analysis](notebooks/03_question3_replication_analysis.ipynb) | Question 3: Table 3 and Figure 1 | 30 | Question 3 owner | Question 2 owner |
-| [04 — Critical evaluation and robustness](notebooks/04_question4_critical_evaluation_and_robustness.ipynb) | Question 4 plus separate Diagnostics & Robustness rubric category | 25 + 20 | Question 4 owner | Question 3 owner |
-| [05 — Conclusion and reflection](notebooks/05_question5_conclusion_and_reflection.ipynb) | Question 5 | 10 | Questions 1 and 5 owner | Question 4 owner |
+## Explore the notebooks
 
-Total: **120 points**, verified against the supplied assignment PDF, `Project2 (1) (2).pdf`. Questions 1 and 5 have the same owner but separate notebooks. Names remain **Unassigned**; edit each notebook's opening Markdown header to record the owner, assigned reviewer, actual reviewer, review date, and status. Detailed status belongs in those headers.
+| Notebook | What we document |
+| --- | --- |
+| [00 — Setup and sources](notebooks/00_setup_and_sources.ipynb) | Environment checks and original source links. |
+| [01 — Study summary](notebooks/01_question1_original_study_summary.ipynb) | Research question, economic motivation, methods, and variables; written analysis in progress. |
+| [02 — Data preparation](notebooks/02_question2_data_acquisition_and_description.ipynb) | Sample restrictions, missing-value and timestamp audits, descriptive statistics, and the historical regression sample. |
+| [03 — Replication analysis](notebooks/03_question3_replication_analysis.ipynb) | Six Table 3 regressions, comparison tables, and investigation of the standard-error discrepancy. |
+| [03.5 — Independent replication](notebooks/03_5_question3_independent_check.ipynb) | Rebuilds the historical sample, repeats all six regressions, and checks the correction against Novan’s Stata code. |
+| [04 — Critical evaluation](notebooks/04_question4_critical_evaluation_and_robustness.ipynb) / [04.5 — Independent check](notebooks/04_5_question4_independent_check.ipynb) | Evaluation and robustness prompts; discussion scaffolds rather than completed robustness results. |
+| [05 — Conclusion and reflection](notebooks/05_question5_conclusion_and_reflection.ipynb) | Findings notes and reflection prompts; draft, not an executable analysis. |
+| [06 — Modern ERCOT extension](notebooks/06_modern_ercot_extension.ipynb) | Completed historical/2024 CO₂ comparison, cleaning audit, confidence intervals, and generation-mix context for Question 4(c). |
 
-Allowed statuses: **Not started**, **In progress**, **Ready for review**, **Changes requested**, **Complete**. Restructuring does not complete an assignment question. Written review checks accuracy and support from the paper and our results; technical review also reruns the code. Only the actual reviewer records sign-off after resolving comments.
+**Figure 1 remains unimplemented.** The current figures show regression comparison tables; they do not reproduce Novan’s Figure 1 on heterogeneous emissions offsets.
 
-Start with shared setup. Question 1 can start with the original paper; analysis proceeds **Question 2 → Question 3 → Question 4**, and Question 5 follows the findings. Each notebook loads its own required inputs in a fresh kernel. Keep shared loading, sample-selection, and estimation functions in `scripts/`; the original-data reader is `project.load_original_data`. Do not rely on another notebook's live session or copy shared analysis functions between notebooks.
+## Reproduce the results
 
-## Current status
-
-Each question notebook contains only **two Markdown cells: the team header and the actual assignment question with all subparts**. Question 4 includes the separate Diagnostics & Robustness rubric entry. Extra plans, checklists, response templates, and analysis code were removed from these notebooks at the user's request. Earlier material remains recoverable in [commit 9903e03](https://github.com/finnrcase/wind-pollution-replication/tree/9903e03); shared helpers remain in `scripts/` and project-wide planning in `PLAN.md`.
-
-Question wording and points were checked against pages 3–5 of the six-page `Project2 (1) (2).pdf`. The verified transcription and source checksum are in `references/assignment_questions.json`; PDF line wrapping, split words, spacing, and R² typography are normalized. The PDF itself remains ignored by Git.
-
-The required dataset, `data/raw/Valuing_the_Wind_Dataset.dta`, and original Stata estimation code are included in the repository. Question 2 contains data-processing code and saved descriptive results. The original replication README is available locally as `references/proj3.430.readme.pdf` but remains ignored by Git; the manuscript and published paper are not included. Original download links are retained in [SOURCES.md](references/SOURCES.md). No simulated data or replication regression results have been added.
-
-`data/raw/` preserves originals; `data/processed/` holds derived audit files. The required original dataset is tracked unchanged, so a normal clone or pull supplies the data needed by the notebooks; no Git LFS or manual dataset download is needed. Other datasets, PDFs, environments, caches, and generated outputs remain ignored. Source checksums are in `references/source_manifest.json`. Each teammate still needs their own Python environment. Private repository: https://github.com/finnrcase/wind-pollution-replication .
-
-## Verification and safe scaffolding
-
-`python scripts/verify_notebooks.py` validates all six notebooks, their team headers, question points/subparts, code syntax, and the separate diagnostics category. It executes available code in an independent fresh kernel per notebook, without overwriting saved outputs or review records. Written notebooks are identified as having no executable code. Exit **0** means the requested checks passed, **1** means a validation/execution failure, and **2** means missing inputs block executable work. A successful structure check does not mean the questions have been answered or the data audited.
-
-Use `--validate-only` for structural checks, or `--cwd root` to check fresh-kernel execution from the project root instead of `notebooks/`. See [verification records](references/VERIFICATION.md) for checks actually performed and remaining blockers.
-
-`python scripts/build_notebooks.py` creates **missing question shells only** using the team header and verified assignment text, and always preserves existing notebook bytes. Use `--output-dir .venv/notebook-preview` to preview templates elsewhere. Recover earlier analysis material from Git rather than expecting the builder to restore it.
-
-## Final report and teammate updates
-
-Assemble reviewed sections in **Questions 1–5 order**, with Table 3 and Figure 1 in Question 3 and the separate 20-point Diagnostics & Robustness section inside the Question 4 contribution. Use one shared reference list and the [submission checklist](PLAN.md#report-assembly-and-submission). Keep ownership/checklist scaffolding out of the final narrative; retain citations, labelled tables/figures, and required appendices. Export the assembled report to PDF or HTML and include reproducible Python source.
-
-After the restructuring PR is merged, teammates should commit their current work (or stash it with `git stash push -u`), then run:
+Use Python 3.12 or later. From the repository root in PowerShell:
 
 ```powershell
-git switch main
-git pull --ff-only origin main
+python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe scripts/verify_notebooks.py
+.\.venv\Scripts\python.exe -m jupyter notebook
 ```
 
-Create `.venv` first if needed. If work was stashed, reapply it with `git stash apply` and move any edits from the retired notebooks into the appropriate question notebook before resolving conflicts. The stash remains until you explicitly drop it after checking your work. The required dataset arrives with Git; restore ignored PDFs separately, select the project kernel, and coordinate role names in the notebook headers. No merge or force-push is performed automatically.
+Select the project `.venv` kernel. On macOS/Linux, use `.venv/bin/python` in place of `.\.venv\Scripts\python.exe`.
+
+For the shortest reproduction path, restart the kernel and run all cells in **Notebook 3.5**, then do the same in **Notebook 6**. Both load their own inputs. The original [Stata dataset](data/raw/Valuing_the_Wind_Dataset.dta) and [estimation code](references/Valuing_the_Wind_Estimates.do) are included; Notebook 6 downloads and caches the public EIA workbooks on its first run, so internet access is required. Its saved run includes covariance checks against statsmodels and exact timestamp pairs. Raw sources remain intact; derived datasets and tables are written to `data/processed/` and are ignored by Git.
+
+To rerun Notebook 3’s full comparison workflow, run Notebook 2 first, install the additional imports below, and save the linked author manuscript as `data/raw/manuscript.pdf` before extracting its tables:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install linearmodels pdfplumber
+.\.venv\Scripts\python.exe src/extract_tables.py --pdf data/raw/manuscript.pdf
+```
+
+Notebook 3 reads the resulting Table 3 CSV from `data/processed/Extracted_tables/`. The extracted tables and paper PDF are not included in Git. The repository-wide notebook validator still targets an older notebook layout; it is not the verification route for the current notebook set.
+
+## Paper and data
+
+- [Published article — Novan (2015), *AEJ: Economic Policy* 7(3), 291–326](https://www.aeaweb.org/articles?id=10.1257/pol.20130268).
+- [July 24, 2014 author manuscript — our comparison version](https://arefiles.ucdavis.edu/uploads/filer_public/2015/01/07/manuscript.pdf).
+- [Official AEA/openICPSR replication package, V1](https://doi.org/10.3886/E114582V1), drawing on ERCOT generation, EPA emissions monitoring, and FERC demand data; [historical source checksums](references/source_manifest.json).
+- [EIA-930 documentation](https://www.eia.gov/electricity/930-content/about.html) and public balancing-authority workbooks for [ERCOT](https://www.eia.gov/electricity/gridmonitor/knownissues/xls/ERCO.xlsx) and [SPP](https://www.eia.gov/electricity/gridmonitor/knownissues/xls/SWPP.xlsx). Notebook 6 records download times, hashes, units, and time-zone conventions.
+
+## Contributors
+
+We developed this project as a UCLA Economics 430 team and share equal credit for the work presented here.
