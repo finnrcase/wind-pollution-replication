@@ -1,15 +1,14 @@
-"""Validate question notebooks and run executable code in independent fresh kernels.
+"""Validate analysis notebooks and run executable code in independent fresh kernels.
 
 Exit codes: 0 = requested checks passed; 1 = validation/execution failure;
 2 = structure validated but execution/content verification is blocked by missing inputs.
-Execution is in memory: saved notebook outputs and review records are never overwritten.
+Execution is in memory: saved notebook outputs are never overwritten.
 """
 from pathlib import Path
 import argparse
 import ast
 import json
 import os
-import re
 import sys
 
 import nbformat
@@ -18,7 +17,7 @@ from jupyter_client import KernelManager
 from jupyter_client.kernelspec import KernelSpecManager
 from nbclient import NotebookClient
 
-from notebook_structure import EXPECTED_NOTEBOOKS, QUESTIONS, STATUSES
+from notebook_structure import NOTEBOOK_TITLES
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -30,33 +29,11 @@ def validate_notebook(path):
         if cell.cell_type == 'code':
             source = TransformerManager().transform_cell(cell.source)
             compile(source, f'{path.name}:cell {index + 1}', 'exec')
-    question = next((number for number, spec in QUESTIONS.items()
-                     if path.name == spec['filename']), None)
-    if question is not None:
-        if not nb.cells or nb.cells[0].cell_type != 'markdown':
-            raise ValueError(f'{path.name}: first cell must be an editable Markdown header')
-        header = nb.cells[0].source
-        for field in ('Question number and title', 'Owner', 'Assigned reviewer', 'Reviewed by', 'Review date', 'Status'):
-            if not re.search(rf'^{re.escape(field)}: \S.*$', header, re.MULTILINE):
-                raise ValueError(f'{path.name}: missing header field {field}')
-        status = re.search(r'^Status: (.+)$', header, re.MULTILINE).group(1).strip()
-        if status not in STATUSES:
-            raise ValueError(f'{path.name}: invalid status {status!r}')
-        for field in ('Reviewed by', 'Review date'):
-            value = re.search(rf'^{field}: (.+)$', header, re.MULTILINE).group(1).strip()
-            if status == 'Complete' and value in ('—', '-', 'Unassigned'):
-                raise ValueError(f'{path.name}: Complete requires an actual reviewer and date')
-        markdown = '\n'.join(cell.source for cell in nb.cells if cell.cell_type == 'markdown')
-        if '## Question to answer' not in markdown:
-            raise ValueError(f'{path.name}: missing question instructions')
-        spec = QUESTIONS[question]
-        if f"({spec['points']} points)" not in markdown:
-            raise ValueError(f'{path.name}: missing question points')
-        for part in spec['parts']:
-            if f"**({part['letter']}) {part['label']}:**" not in markdown:
-                raise ValueError(f"{path.name}: missing assignment subpart {part['letter']}")
-        if question == 4 and '## Diagnostics & Robustness — 20 points' not in markdown:
-            raise ValueError('Question 4 must keep the separate 20-point rubric category')
+    if not nb.cells or nb.cells[0].cell_type != 'markdown':
+        raise ValueError(f'{path.name}: first cell must be a Markdown title')
+    heading, _, _ = nb.cells[0].source.partition('\n')
+    if heading != f'# {NOTEBOOK_TITLES[path.name]}':
+        raise ValueError(f'{path.name}: unexpected notebook title {heading!r}')
     return nb
 
 
@@ -85,12 +62,13 @@ def main():
                         help='Fresh-kernel working directory; use root to check path portability.')
     args = parser.parse_args()
     actual = {path.name for path in (ROOT / 'notebooks').glob('*.ipynb')}
-    if actual != set(EXPECTED_NOTEBOOKS):
-        print('FAIL: notebook set differs. Missing:', sorted(set(EXPECTED_NOTEBOOKS) - actual),
-              'Unexpected:', sorted(actual - set(EXPECTED_NOTEBOOKS)))
+    expected = set(NOTEBOOK_TITLES)
+    if actual != expected:
+        print('FAIL: notebook set differs. Missing:', sorted(expected - actual),
+              'Unexpected:', sorted(actual - expected))
         return 1
     validated = []
-    for name in EXPECTED_NOTEBOOKS:
+    for name in NOTEBOOK_TITLES:
         path = ROOT / 'notebooks' / name
         try:
             nb = validate_notebook(path)
@@ -100,7 +78,7 @@ def main():
         validated.append((path, nb))
         print('VALIDATED structure and code syntax:', name, flush=True)
     if args.validate_only:
-        print('Execution SKIPPED (--validate-only); this does not verify data, analysis, or reviewer approval.')
+        print('Execution skipped (--validate-only).')
         return 0
 
     manager = kernel_manager()
@@ -135,13 +113,13 @@ def main():
             if line.startswith(('Project root:', 'BLOCKED:', 'TODO:')) or 'pending' in line.lower():
                 print(' ', line, flush=True)
 
-    print('Saved outputs, completion status, and reviewer sign-off were not changed.')
+    print('Saved notebook outputs were preserved.')
     if failed:
         return 1
     if blocked:
         print('BLOCKED: missing inputs prevent a successful data audit or completed analysis. Exit 2.')
         return 2
-    print('Available executable sections passed; this does not mark any question complete.')
+    print('Available executable sections passed.')
     return 0
 
 

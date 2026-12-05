@@ -2,22 +2,19 @@
 from pathlib import Path
 import argparse
 import nbformat as nbf
-from notebook_structure import QUESTIONS, SETUP, scaffold_cells
+from notebook_structure import NOTEBOOK_TITLES
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def build(directory):
     directory.mkdir(parents=True, exist_ok=True)
-    templates = {SETUP: [nbf.v4.new_markdown_cell(
-        '# Setup and sources\n\nTODO: configure shared paths, dependencies and source references. See ../README.md.')],
-        **{spec['filename']: scaffold_cells(number, nbf) for number, spec in QUESTIONS.items()}}
-    for name, cells in templates.items():
+    for name, title in NOTEBOOK_TITLES.items():
         path = directory / name
         if path.exists():
             print('Preserved existing:', name)
             continue
-        nb = nbf.v4.new_notebook(cells=cells)
+        nb = nbf.v4.new_notebook(cells=[nbf.v4.new_markdown_cell(f'# {title}')])
         nb.metadata.kernelspec = dict(display_name='Python (project .venv)', language='python', name='python3')
         nbf.validate(nb)
         # Exclusive creation also protects against another process creating the file.
